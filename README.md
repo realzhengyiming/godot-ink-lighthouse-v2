@@ -2,6 +2,28 @@
 
 这是一个独立的 Godot 4.7.1 风格渲染实验：把低模 3D 灯塔处理成深蓝纸面上的微缩建筑蚀刻插画。
 
+## 效果预览
+
+<p align="center">
+  <img
+    src="renders/ink-lighthouse-v2.png"
+    alt="深蓝纸面微缩蚀刻风格灯塔最终渲染"
+    width="520"
+  />
+</p>
+
+### 动态岸浪
+
+<p align="center">
+  <img
+    src="renders/wave-qa/wave-phases-preview.gif"
+    alt="墨线风格动态岸浪预览"
+    width="420"
+  />
+</p>
+
+岸浪由真实岛岸距离场驱动；运行项目后还可以按住鼠标左键环绕灯塔，观察不同侧面。
+
 当前成片：
 
 - `renders/ink-lighthouse-v2.png`：1024 × 1536 最终图
