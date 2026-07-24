@@ -86,6 +86,8 @@ func _ready() -> void:
 	_setup_render_viewport()
 	_setup_world()
 	_setup_preview()
+	if not _capture_mode and not _mouse_smoke_mode:
+		SceneCycle.attach_hint(self, get_tree())
 
 	if _mouse_smoke_mode:
 		call_deferred("_run_mouse_orbit_smoke")
@@ -131,6 +133,10 @@ func _input(event: InputEvent) -> void:
 			_update_orbit_camera()
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_LEFT:
+				SceneCycle.switch(get_tree(), -1)
+			KEY_RIGHT:
+				SceneCycle.switch(get_tree(), 1)
 			KEY_R:
 				_camera_size = 42.0
 				_orbit_degrees = -12.0

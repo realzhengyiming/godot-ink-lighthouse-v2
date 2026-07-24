@@ -38,9 +38,17 @@
 动态海浪、泡沫和水滴的实现记录在
 [`WAVE_SYSTEM.md`](WAVE_SYSTEM.md)。
 
+第二个独立场景（浮动木屋，灯塔管线）见
+[`HOUSE_SCENE.md`](HOUSE_SCENE.md)。不影响本灯塔场景。
+
 ## 直接运行
 
-只想体验画面时，双击 `RUN_PREVIEW.bat` 直接运行。
+想两个场景串着看时，双击 `RUN_LOOKDEV_CYCLE.bat`，然后用键盘：
+
+- `←` / `→`：在灯塔 ↔ 木屋之间切换
+- 左上角会显示当前是第几个场景
+
+只想体验灯塔画面时，双击 `RUN_PREVIEW.bat` 直接运行。
 
 需要编辑工程时，双击 `OPEN_PROJECT.bat`，或在 Godot 4.7.1 中打开 `project.godot`。
 

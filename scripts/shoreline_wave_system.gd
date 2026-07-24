@@ -43,6 +43,9 @@ var _paused := false
 var _capture_mode := false
 var _random := RandomNumberGenerator.new()
 var _droplets: Array[Dictionary] = []
+var _shore_markers: Array[Vector3] = []
+var _water_local_y := WATER_LOCAL_Y
+var _splash_sequence: Array[int] = []
 
 
 func setup(
@@ -51,9 +54,24 @@ func setup(
 	page_texture: Texture2D,
 	droplet_material: Material,
 	capture_mode: bool,
-	capture_time: float = 2.55
+	capture_time: float = 2.55,
+	shore_markers: Array = [],
+	water_local_y: float = WATER_LOCAL_Y
 ) -> void:
 	_capture_mode = capture_mode
+	_water_local_y = water_local_y
+	_shore_markers.clear()
+	if shore_markers.is_empty():
+		for marker in SHORE_MARKERS:
+			_shore_markers.append(marker)
+	else:
+		for marker in shore_markers:
+			_shore_markers.append(marker as Vector3)
+	_splash_sequence.clear()
+	for index in _shore_markers.size():
+		# Rotate through markers with a scrambled stride so impacts are not
+		# walking the perimeter in boring order.
+		_splash_sequence.append((index * 3) % _shore_markers.size())
 	_create_wave_overlay(shoreline_field, breakup_texture, page_texture)
 	_create_droplet_pool(droplet_material)
 	restart_simulation()
@@ -72,9 +90,9 @@ func setup(
 			)
 			var splash_age := _elapsed_time - impact_time
 			_random.seed = RANDOM_SEED + completed_impact * 97
-			if splash_age <= 0.92:
-				var marker_index: int = SPLASH_SEQUENCE[
-					completed_impact % SPLASH_SEQUENCE.size()
+			if splash_age <= 0.92 and not _splash_sequence.is_empty():
+				var marker_index: int = _splash_sequence[
+					completed_impact % _splash_sequence.size()
 				]
 				_spawn_impact_cluster(marker_index, splash_age)
 			_impact_index = completed_impact + 1
@@ -90,9 +108,9 @@ func _process(delta: float) -> void:
 	_elapsed_time += delta
 	_update_wave_uniform()
 
-	while _elapsed_time >= _next_impact_time:
-		var marker_index: int = SPLASH_SEQUENCE[
-			_impact_index % SPLASH_SEQUENCE.size()
+	while _elapsed_time >= _next_impact_time and not _splash_sequence.is_empty():
+		var marker_index: int = _splash_sequence[
+			_impact_index % _splash_sequence.size()
 		]
 		_spawn_impact_cluster(marker_index)
 		_impact_index += 1
@@ -149,7 +167,7 @@ func _create_wave_overlay(
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(16.0, 16.0)
 	overlay.mesh = plane
-	overlay.position.y = WATER_LOCAL_Y
+	overlay.position.y = _water_local_y
 	overlay.extra_cull_margin = 64.0
 	overlay.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -193,9 +211,11 @@ func _create_droplet_pool(droplet_material: Material) -> void:
 
 
 func _spawn_impact_cluster(marker_index: int, pre_age: float = 0.0) -> void:
+	if _shore_markers.is_empty():
+		return
 	_spawn_splash(marker_index, pre_age, 1.0)
 	_spawn_splash(
-		(marker_index + 1) % SHORE_MARKERS.size(),
+		(marker_index + 1) % _shore_markers.size(),
 		pre_age,
 		0.45
 	)
@@ -204,8 +224,8 @@ func _spawn_impact_cluster(marker_index: int, pre_age: float = 0.0) -> void:
 	_spawn_splash(
 		(
 			marker_index
-			+ int(SHORE_MARKERS.size() / 2)
-		) % SHORE_MARKERS.size(),
+			+ int(_shore_markers.size() / 2)
+		) % _shore_markers.size(),
 		pre_age,
 		0.32
 	)
@@ -216,7 +236,7 @@ func _spawn_splash(
 	pre_age: float = 0.0,
 	intensity: float = 1.0
 ) -> void:
-	var marker: Vector3 = SHORE_MARKERS[marker_index % SHORE_MARKERS.size()]
+	var marker: Vector3 = _shore_markers[marker_index % _shore_markers.size()]
 	var outward := Vector3(marker.x, 0.0, marker.z).normalized()
 	var tangent := Vector3(-outward.z, 0.0, outward.x)
 	var droplet_count := maxi(
@@ -284,7 +304,7 @@ func _update_droplets(delta: float) -> void:
 			+ velocity * age
 			+ DROPLET_GRAVITY * (0.5 * age * age)
 		)
-		if position_now.y <= WATER_LOCAL_Y + 0.005 and age > 0.16:
+		if position_now.y <= _water_local_y + 0.005 and age > 0.16:
 			_deactivate_droplet(state)
 			continue
 
