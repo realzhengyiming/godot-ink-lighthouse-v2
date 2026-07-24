@@ -12,11 +12,13 @@
 
 ## 运行
 
-- 双击 `RUN_LOOKDEV_CYCLE.bat`，用 `←` / `→` 在灯塔与木屋之间切换
+- 双击 `RUN_LOOKDEV_CYCLE.bat`，用 `←` / `→` 切换：灯塔 → 木屋 → 茶室 → 风车 → 温泉 → 热气球
 - 或 `RUN_HOUSE_LIGHTHOUSE_PIPELINE.bat` / `RUN_HOUSE_SCENE3.bat` 直接进木屋
 - 渲染：`RENDER_HOUSE.bat`
 
 灯塔场景不受影响，仍用原来的 `RUN_PREVIEW.bat` / `main.tscn`。
+
+额外四个小岛场景共用 `scripts/ink_diorama_scene.gd`：`scene_01_teahouse` … `scene_04_balloon`。
 
 ## 做法
 

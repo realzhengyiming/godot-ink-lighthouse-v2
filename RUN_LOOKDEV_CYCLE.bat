@@ -1,7 +1,6 @@
 @echo off
-REM Start the lookdev cycle at the lighthouse scene.
-REM Use Left / Right arrow keys to switch:
-REM   1) Lighthouse  2) House lighthouse pipeline
+REM Lookdev cycle:
+REM   1 Lighthouse  2 House  3 Teahouse  4 Windmill  5 Onsen  6 Balloon
 set "GODOT=%~dp0..\..\.tools\godot-4.7.1\Godot_v4.7.1-stable_win64.exe"
 if exist "%GODOT%" (
   start "" "%GODOT%" --path "%~dp0" res://main.tscn

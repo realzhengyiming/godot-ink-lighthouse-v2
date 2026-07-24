@@ -1,16 +1,24 @@
 class_name SceneCycle
 extends RefCounted
 
-## Left/right switching between the two lookdev scenes.
+## Left/right switching across lighthouse, house, and four extra dioramas.
 
 const SCENES: PackedStringArray = [
 	"res://main.tscn",
 	"res://house_lighthouse_pipeline.tscn",
+	"res://scene_01_teahouse.tscn",
+	"res://scene_02_windmill.tscn",
+	"res://scene_03_onsen.tscn",
+	"res://scene_04_balloon.tscn",
 ]
 
 const LABELS: PackedStringArray = [
-	"1/2  Lighthouse (navy ink)",
-	"2/2  House — lighthouse pipeline",
+	"1/6  Lighthouse",
+	"2/6  House",
+	"3/6  Teahouse",
+	"4/6  Windmill",
+	"5/6  Onsen",
+	"6/6  Balloon",
 ]
 
 

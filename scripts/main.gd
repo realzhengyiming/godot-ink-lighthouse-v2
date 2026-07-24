@@ -11,6 +11,13 @@ const PAPER_TEXTURE_PATH := "res://textures/paper_fibers.png"
 const PAGE_TEXTURE_PATH := "res://textures/page_paper.png"
 const HATCH_TEXTURE_PATH := "res://textures/hatch_broken.png"
 const SHORELINE_FIELD_PATH := "res://textures/shoreline_field.png"
+const LAYING_CAT_MESH_PATH := "res://assets/characters/male_laying_pose_mesh.res"
+const LAYING_CAT_TEXTURE_PATH := "res://assets/characters/male_laying_pose_0.png"
+## Baked lying length ≈ door height (0.94) at scale 1.
+const LAYING_CAT_UNIFORM_SCALE := 1.15
+## Flat sand beside the stairs — clear view of the sky.
+const LAYING_CAT_POSITION := Vector3(-0.55, 0.2, 2.15)
+const LAYING_CAT_YAW_DEGREES := 55.0
 const ORBIT_TARGET := Vector3(0.0, 3.7, 0.0)
 const ORBIT_RADIUS := 24.01125
 const DEFAULT_CAMERA_YAW_DEGREES := 45.0
@@ -250,6 +257,42 @@ func _setup_diorama() -> void:
 	lighthouse.name = "CustomReferenceLighthouse"
 	_style_model_tree(lighthouse)
 	diorama.add_child(lighthouse)
+	_setup_laying_cat()
+
+
+func _setup_laying_cat() -> void:
+	var mesh := load(LAYING_CAT_MESH_PATH) as Mesh
+	if mesh == null:
+		push_error("Could not load laying cat mesh: %s" % LAYING_CAT_MESH_PATH)
+		return
+
+	var cat := Node3D.new()
+	cat.name = "LayingSkyCat"
+	cat.position = LAYING_CAT_POSITION
+	cat.rotation_degrees = Vector3(0.0, LAYING_CAT_YAW_DEGREES, 0.0)
+	cat.scale = Vector3.ONE * LAYING_CAT_UNIFORM_SCALE
+	diorama.add_child(cat)
+
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = "LayingCatMesh"
+	mesh_instance.mesh = mesh
+	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	mesh_instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	mat.roughness = 1.0
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.albedo_texture = load(LAYING_CAT_TEXTURE_PATH)
+	mesh_instance.material_override = mat
+
+	var local_aabb: AABB = mesh.get_aabb()
+	mesh_instance.position.y = -local_aabb.position.y
+	cat.add_child(mesh_instance)
+
+	var world_aabb: AABB = mesh_instance.global_transform * mesh_instance.get_aabb()
+	var island_top_world_y := diorama.global_position.y + 0.17
+	cat.global_position.y += island_top_world_y - world_aabb.position.y
 
 
 func _setup_shoreline_waves() -> void:

@@ -39,13 +39,15 @@
 [`WAVE_SYSTEM.md`](WAVE_SYSTEM.md)。
 
 第二个独立场景（浮动木屋，灯塔管线）见
-[`HOUSE_SCENE.md`](HOUSE_SCENE.md)。不影响本灯塔场景。
+[`HOUSE_SCENE.md`](HOUSE_SCENE.md)。
+
+另外四个小岛（茶室 / 风车 / 温泉 / 热气球）也走同一套墨线管线，可在 lookdev cycle 里左右切换。不影响本灯塔场景。
 
 ## 直接运行
 
-想两个场景串着看时，双击 `RUN_LOOKDEV_CYCLE.bat`，然后用键盘：
+想多个场景串着看时，双击 `RUN_LOOKDEV_CYCLE.bat`，然后用键盘：
 
-- `←` / `→`：在灯塔 ↔ 木屋之间切换
+- `←` / `→`：灯塔 → 木屋 → 茶室 → 风车 → 温泉 → 热气球
 - 左上角会显示当前是第几个场景
 
 只想体验灯塔画面时，双击 `RUN_PREVIEW.bat` 直接运行。
