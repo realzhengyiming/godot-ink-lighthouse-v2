@@ -1,0 +1,38 @@
+# Godot 4 generated cache
+.godot/
+
+# Preview/reference images are not runtime Godot resources.  Keep the images,
+# but ignore the editor-generated sidecar metadata.
+renders/**/*.import
+references/**/*.import
+
+# Local export/build output
+build/
+dist/
+exports/
+export/
+
+# Python tooling cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary and recovery files
+*.tmp
+*.temp
+*.bak
+*.log
+*.blend1
+*.blend2
+*.blend@
+*~
